@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Calculator</title>
+  <style>
+    body {
+      background: yellow;
+      text-align: center;
+      font-family: Arial, sans-serif;
+    }
+    h1 {
+      font-size: 40px;
+    }
+    input {
+      width: 250px;
+      height: 40px;
+      font-size: 18px;
+      margin: 10px;
+      text-align: center;
+    }
+    button {
+      width: 50px;
+      height: 50px;
+      font-size: 20px;
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Calculator</h1>
+
+  <!-- 3 Boxes -->
+  <input type="text" id="history" placeholder="Enter Number" readonly><br>
+  <input type="text" id="current" placeholder="Enter Number"><br>
+  <input type="text" id="result" placeholder="Answer" readonly><br>
+
+  <!-- Operation Buttons -->
+  <button onclick="setOp('+')">+</button>
+  <button onclick="setOp('-')">-</button>
+  <button onclick="setOp('*')">×</button>
+  <button onclick="setOp('/')">/</button>
+  <button onclick="calculate()">Ans</button>
+  <button onclick="clearBox()">C</button>
+  <br><br>
+
+  <!-- Numeric Buttons -->
+  <div>
+    <button onclick="insertNum(1)">1</button>
+    <button onclick="insertNum(2)">2</button>
+    <button onclick="insertNum(3)">3</button><br>
+    <button onclick="insertNum(4)">4</button>
+    <button onclick="insertNum(5)">5</button>
+    <button onclick="insertNum(6)">6</button><br>
+    <button onclick="insertNum(7)">7</button>
+    <button onclick="insertNum(8)">8</button>
+    <button onclick="insertNum(9)">9</button><br>
+    <button onclick="insertNum(0)">0</button>
+  </div>
+
+  <script>
+    let operator = "";
+    let firstValue = "";
+
+    // Insert number in current box
+    function insertNum(num){
+      let curr = document.getElementById("current");
+      curr.value += num;
+    }
+
+    // Set operator
+    
+    function setOp(op){
+      operator = op;
+      let currentVal = document.getElementById("current").value;
+      if(currentVal !== ""){
+        firstValue = currentVal;
+        document.getElementById("history").value = currentVal + " " + op;
+        document.getElementById("current").value = "";
+      }
+    }
+
+    // Calculate answer
+    function calculate(){
+      let n1 = parseFloat(firstValue);
+      let n2 = parseFloat(document.getElementById("current").value);
+      let ans = 0;
+
+      if(operator === "+") ans = n1 + n2;
+      if(operator === "-") ans = n1 - n2;
+      if(operator === "*") ans = n1 * n2;
+      if(operator === "/") ans = n1 / n2;
+
+      document.getElementById("result").value = ans;
+      document.getElementById("history").value = n1 + " " + operator + " " + n2 + " = " + ans;
+      document.getElementById("current").value = "";
+      firstValue = ans; // Ans becomes new first value for next operation
+    }
+
+    // Clear all
+    function clearBox(){
+      document.getElementById("current").value = "";
+      document.getElementById("history").value = "";
+      document.getElementById("result").value = "";
+      operator = "";
+      firstValue = "";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiddos School</title>
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+  
+    .header{ 
+      background-color: rgb(0,166,199);
+      color:#fff;
+      display:flex;
+      justify-content: space-between;
+      align-items: center;
+      padding:5px 30px;
+      font-size:14px;
+    }
+    .header div{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    nav{
+      background:#fff;
+      padding:15px 30px;
+      display:flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav ul{
+      list-style:none;
+      display:flex;
+      gap:20px;
+    }
+    nav ul li a{
+      text-decoration:none;
+      color:#333;
+      font-weight:bold;
+    }
+
+    .banner{
+      background:url('school.jpg') center/cover no-repeat;
+      height:400px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      color:#0e0404;
+      text-align:center;
+      background-image: url('./image/Sale.png');
+    }
+    .banner h1{
+      font-size:40px;
+      margin-bottom:15px;
+      text-shadow:1px 1px 3px #000;
+    }  
+    .banner button{
+      background:orange;
+      border:none;
+      padding:10px 20px;
+      border-radius:5px;
+      cursor:pointer;
+      font-size:16px;
+    }
+ 
+    .services{
+      display:flex;
+      justify-content: space-between;
+      text-align:center;
+    }
+    .services img{
+        border-radius: 100%;
+        width: 100px;
+    }
+    .article,.article2,.article3,.article4{
+        width: 100px;
+        height: 100px;
+        background-color: violet;
+        border-radius: 100px;
+        margin: -50px auto 0 auto;
+    }
+    .box{
+      flex:1;
+      color:#fff;
+      padding:30px 15px;
+    }
+    .box h3{
+      margin:10px 0;
+    }
+    .blue{background:#00a6c7;}
+    .green{background:#72c050;}
+    .purple{background:#5b4bc6;}
+    .red{background:#f54842;}
+
+    .content {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 50px;
+      gap: 30px;
+    }
+    .left, .right {
+      flex: 1;
+      min-width: 300px;
+    }
+    h2 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+    .offer-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .chalkboard{
+            width: 100px;
+            height: 100px;
+            background-color: rgb(0, 119, 255);
+            border-radius: 100px;
+            margin: 10px auto 0 auto;
+            float: left;
+    }
+    .offer-item i {
+      font-size: 20px;
+      margin-right: 10px;
+      color: #2196f3;
+    }
+    .btn {
+      display: inline-block;
+      background: orange;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: darkorange;
+    }
+    .fix {
+      width: 60px;
+      height: 60px;
+      background-color: red;
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      border-radius: 100px;
+    }
+    .fix img {
+      width: 60px;
+      height: 60px;
+    }
+
+    /* 📱 Responsive Media Queries */
+
+    /* Tablet (below 992px) */
+    @media (max-width: 992px) {
+      nav ul {
+        gap: 10px;
+        font-size: 14px;
+      }
+      .banner h1 {
+        font-size: 30px;
+      }
+      .services {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .box {
+        flex: 1 1 45%; /* 2 boxes per row */
+        margin: 10px;
+      }
+      .content {
+        flex-direction: column;
+        padding: 20px;
+      }
+      .left, .right {
+        width: 100%;
+        min-width: auto;
+      }
+    }
+
+    /* Mobile (below 600px) */
+    @media (max-width: 600px) {
+      .header {
+        flex-direction: column;
+        text-align: center;
+        gap: 5px;
+      }
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav ul {
+        flex-direction: column;
+        gap: 10px;
+        padding-left: 0;
+      }
+      .banner {
+        height: 250px;
+        padding: 10px;
+      }
+      .banner h1 {
+        font-size: 22px;
+      }
+      .banner button {
+        font-size: 14px;
+        padding: 8px 15px;
+      }
+      .services {
+        flex-direction: column;
+      }
+      .box {
+        flex: 1 1 100%; /* 1 per row */
+        margin-bottom: 15px;
+      }
+      .content {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div><img src="image/address.png" width="40"> Johar Town, Lahore</div>
+    <div><img src="image/telegram.png" width="40"> kiddos@gmail.com</div>
+    <div><img src="image/whatsapp.png" width="40"> +1235 2355 98</div>
+  </div>
+
+  <nav>
+    <h2>Kiddos</h2>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Teacher</a></li>
+      <li><a href="#">Courses</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="banner">
+    <h1>Perfect Learned <br> For Your Child</h1>
+    <button>Read More</button>
+  </div>
+
+  <div class="services">
+    <div class="box blue">
+       <div class="article">
+          <img src="image/teacher.png" style="width: 100%;height: 100px;border-radius: 100px;" alt="">
+       </div>
+      <h3>Certified Teachers</h3>
+      <p>Even the all-powerful Pointing has no control about the blind texts.</p>
+    </div>
+    <div class="box green">
+      <div class="article2">
+        <img src="image/edu.png" style="width: 100%;height: 100px;border-radius: 100px;" alt="">
+      </div>
+      <h3>Special Education</h3>
+      <p>Even the all-powerful Pointing has no control about the blind texts.</p>
+    </div>
+    <div class="box purple">
+      <div class="article3">
+        <img src="image/book.png" style="width: 100%;height: 100px;border-radius: 100px;" alt="">
+      </div>
+      <h3>Book & Library</h3>
+      <p>Even the all-powerful Pointing has no control about the blind texts.</p>
+    </div>
+    <div class="box red">
+      <div class="article4">
+        <img src="image/certificate.png" style="width: 100%;height: 100px;border-radius: 100px;" alt="">
+      </div>
+      <h3>Certification</h3>
+      <p>Even the all-powerful Pointing has no control about the blind texts.</p>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="left">
+      <h2>What We Offer</h2>
+      <p>On her way she met a copy. The copy warned the Little Blind Text, that where it came from it would have been rewritten a thousand times and everything that was left from its origin would be the word.</p>
+      <div class="chalkboard2"><i class="fas fa-shield-alt"></i> <b>Regular Classes</b></div>
+      <div class="chalkboard"></div> 
+      <br><br><br><br> 
+      <b>Safety First</b><br><br> 
+      <p>Far far away, behind the word mountains, <br> far from the countries Vokalia.</p>
+    </div>
+
+    <div class="right">
+      <h2>Welcome to Kiddos Learning School</h2>
+      <p>On her way she met a copy. The copy warned the Little Blind Text, that where it came from it would have been rewritten a thousand times and everything that was left from its origin would be the word.</p>
+      <p>Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows by their place and supplies it with the necessary regelialia. And if she hasn’t been rewritten, then they are still using her.</p> <br>
+      <a href="#" class="btn">Read More</a>
+    </div>
+
+    <div class="fix">
+      <a href="">
+        <img src="image/image.png" alt="">
+        <div class="abs">
+          <p style="text-align: center;padding-top: 5px;color: white;">9</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+</body>7
+</html>

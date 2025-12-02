@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple HTML Form</title>
+
+</head>
+<body>
+
+
+  <form>
+    <table border="1" cellpadding="6" cellspacing="0" style="background-color: blanchedalmond;">
+         <h2>KM Custom HTML Form Example</h2>
+      <tr>
+        <td><b>Name:</b></td>
+        <td><input type="text" name="name" placeholder="Enter your name"></td>
+      </tr>
+      <tr>
+        <td><b>Email:</b></td>
+        <td><input type="email" name="email" placeholder="Enter your Email"></td>
+      </tr>
+      <tr>
+        <td><b>Password:</b></td>
+        <td><input type="password" name="password" value="12345"></td>
+      </tr>
+      <tr>
+        <td><b>Approval Required:</b></td>
+        <td><input type="checkbox" name="approve"> Do you approve?</td>
+      </tr>
+      <tr>
+        <td><b>Pick Your Favorite:</b></td>
+        <td>
+          <input type="radio" name="choice" value="A"> Choice A <br>
+          <input type="radio" name="choice" value="B"> Choice B <br>
+          <input type="radio" name="choice" value="C"> Choice C
+        </td>
+      </tr>
+      <tr>
+        <td><b>Popup Menu:</b></td>
+        <td>
+          <select name="state">
+            <option>Texas -- TX</option>
+            <option>California -- CA</option>
+            <option>Colorado -- CO</option>
+            <option>Connecticut -- CN</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td><b>List:</b></td>
+        <td>
+          <select name="list" size="5" multiple>
+            <option>California -- CA</option>
+            <option>Colorado -- CO</option>
+            <option>Connecticut -- CN</option>
+            <option>Dalifornia -- DA</option>
+            <option>Dolorado -- DO</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td><b>Field Ignored:</b></td>
+        <td><input type="text" value="10,384"></td>
+      </tr>
+      <tr>
+        <td><b>Text Area:</b></td>
+        <td>
+          <textarea rows="4" cols="40">Now is the time for all good men to come to the aid of their country</textarea>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2" align="center">
+          <input type="submit" value="Save">
+          <input type="reset" value="Cancel">
+        </td>
+      </tr>
+    </table>
+  </form>
+</body>
+</html>     

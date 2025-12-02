@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ternary Number Color Change</title>
+</head>
+<body>
+  <h2>Click a number (1 - 5)</h2>
+  <div id="numbers"></div>
+
+  <script>
+    const numbersDiv = document.getElementById("numbers");
+    const colors = ["red", "orange", "blue", "green", "purple"];
+
+    for (let i = 1; i <= 5; i++) {
+      const btn = document.createElement("button");
+      btn.textContent = i;
+
+      btn.onclick = function() {
+
+        document.querySelectorAll("button").forEach((b, index) => {
+          b.style.backgroundColor = (b === btn) ? colors[index] : "";
+        });
+      };
+
+      numbersDiv.appendChild(btn);
+    }
+  </script>
+</body>
+</html>

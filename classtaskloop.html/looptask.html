@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Percentage Calculator</title>
+</head>
+<body>
+  <h2>Student Percentage Calculator (Using while loop)</h2>
+
+  <label>Enter total subjects: </label>
+  <input type="number" id="subjects" value="5"><br><br>
+
+  <label>Enter total marks per subject: </label>
+  <input type="number" id="totalMarks" value="100"><br><br>
+
+  <button onclick="calculatePercentage()">Calculate</button>
+
+  <h3>Result:</h3>
+  <div id="output"></div>
+
+  <script>
+    function calculatePercentage() {
+      let subjects = parseInt(document.getElementById('subjects').value);
+      let totalMarks = parseInt(document.getElementById('totalMarks').value);
+      let i = 1;
+      let obtained = 0;
+
+      while (i <= subjects) {
+        let marks = parseInt(prompt("Enter marks for subject " + i + ":"));
+        if (isNaN(marks) || marks < 0 || marks > totalMarks) {
+          alert("Invalid marks entered! Please enter between 0 and " + totalMarks);
+          continue; // skip invalid input
+        }
+        obtained += marks;
+        i++;
+      }
+
+      let percentage = (obtained / (subjects * totalMarks)) * 100;
+
+      document.getElementById('output').innerHTML = 
+        "Total Marks: " + (subjects * totalMarks) + "<br>" +
+        "Marks Obtained: " + obtained + "<br>" +
+        "Percentage: " + percentage.toFixed(2) + "%";
+    }
+  </script>
+
+</body>
+</html>
